@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">TEAM WORKSPACE</p>
+      <h1>Team launch checklist</h1>
+      <p class="subtitle">Keep the essentials in view, from the first plan to launch day.</p>
+      <div class="progress-row">
+        <label for="launchProgress">Launch readiness</label>
+        <span id="progressText" role="status">0 of 12 complete</span>
+      </div>
+      <progress id="launchProgress" max="12" value="0">0 of 12 complete</progress>
+      <p class="save-note">Progress is saved in this browser, not shared with teammates.</p>
+      <p id="storageError" class="error" role="alert" hidden></p>
+    </header>
+
+    <div class="sections">
+      <section aria-labelledby="planningHeading">
+        <h2 id="planningHeading"><span class="step">01</span> Planning</h2>
+        <p>Agree on the goal and who is doing what.</p>
+        <label class="task"><input type="checkbox" id="planning-goals"><span>Define launch goals and success metrics</span></label>
+        <label class="task"><input type="checkbox" id="planning-owners"><span>Assign owners and confirm responsibilities</span></label>
+        <label class="task"><input type="checkbox" id="planning-date"><span>Confirm the launch date and timeline</span></label>
+      </section>
+      <section aria-labelledby="contentHeading">
+        <h2 id="contentHeading"><span class="step">02</span> Content</h2>
+        <p>Prepare everything your audience will see.</p>
+        <label class="task"><input type="checkbox" id="content-copy"><span>Finalize announcement and landing-page copy</span></label>
+        <label class="task"><input type="checkbox" id="content-assets"><span>Prepare visuals and supporting assets</span></label>
+        <label class="task"><input type="checkbox" id="content-check"><span>Proofread content and test every link</span></label>
+      </section>
+      <section aria-labelledby="approvalsHeading">
+        <h2 id="approvalsHeading"><span class="step">03</span> Approvals</h2>
+        <p>Get the right people to sign off.</p>
+        <label class="task"><input type="checkbox" id="approvals-stakeholders"><span>Collect stakeholder feedback</span></label>
+        <label class="task"><input type="checkbox" id="approvals-review"><span>Complete required brand and legal reviews</span></label>
+        <label class="task"><input type="checkbox" id="approvals-signoff"><span>Record final go-live approval</span></label>
+      </section>
+      <section aria-labelledby="launchHeading">
+        <h2 id="launchHeading"><span class="step">04</span> Launch day</h2>
+        <p>Publish, verify, and stay ready to respond.</p>
+        <label class="task"><input type="checkbox" id="launch-publish"><span>Publish the page and send announcements</span></label>
+        <label class="task"><input type="checkbox" id="launch-verify"><span>Verify the live experience and tracking</span></label>
+        <label class="task"><input type="checkbox" id="launch-monitor"><span>Monitor feedback and share a team update</span></label>
+      </section>
+    </div>
+    <noscript><p class="error">Enable JavaScript to track completion and save progress. You can still read the checklist.</p></noscript>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
