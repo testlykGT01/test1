@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">FROM PLAN TO LAUNCH</p>
+      <h1>Team launch checklist</h1>
+      <p class="subtitle">One clear path to launch. Check off each step as your team gets ready.</p>
+    </header>
+
+    <section class="summary" aria-labelledby="progress-heading">
+      <div class="summary-heading">
+        <h2 id="progress-heading">Launch readiness</h2>
+        <p id="progressText" role="status">0 of 16 tasks complete</p>
+      </div>
+      <progress id="launchProgress" max="16" value="0" aria-label="Completed launch tasks"></progress>
+      <p class="save-note">Progress is saved in this browser, not shared with teammates.</p>
+      <p id="storageError" class="error" role="alert" hidden></p>
+    </section>
+
+    <div class="sections">
+      <section class="checklist" aria-labelledby="planning-heading">
+        <div class="section-heading">
+          <h2 id="planning-heading"><span class="step">01</span> Planning</h2>
+          <span class="section-count" aria-label="Planning progress">0 / 4</span>
+        </div>
+        <p class="section-description">Align the team before the work begins.</p>
+        <ul>
+          <li><label><input type="checkbox" id="planning-goals"><span>Define launch goals and success metrics</span></label></li>
+          <li><label><input type="checkbox" id="planning-audience"><span>Agree on the target audience and scope</span></label></li>
+          <li><label><input type="checkbox" id="planning-owners"><span>Assign task owners and deadlines</span></label></li>
+          <li><label><input type="checkbox" id="planning-date"><span>Confirm the launch date and team timeline</span></label></li>
+        </ul>
+      </section>
+
+      <section class="checklist" aria-labelledby="content-heading">
+        <div class="section-heading">
+          <h2 id="content-heading"><span class="step">02</span> Content</h2>
+          <span class="section-count" aria-label="Content progress">0 / 4</span>
+        </div>
+        <p class="section-description">Make every launch touchpoint ready to go.</p>
+        <ul>
+          <li><label><input type="checkbox" id="content-message"><span>Finalize the launch message and announcement</span></label></li>
+          <li><label><input type="checkbox" id="content-assets"><span>Prepare visuals, screenshots, and demos</span></label></li>
+          <li><label><input type="checkbox" id="content-docs"><span>Update documentation and support FAQs</span></label></li>
+          <li><label><input type="checkbox" id="content-review"><span>Proofread content and verify all links</span></label></li>
+        </ul>
+      </section>
+
+      <section class="checklist" aria-labelledby="approvals-heading">
+        <div class="section-heading">
+          <h2 id="approvals-heading"><span class="step">03</span> Approvals</h2>
+          <span class="section-count" aria-label="Approvals progress">0 / 4</span>
+        </div>
+        <p class="section-description">Get the right people to sign off.</p>
+        <ul>
+          <li><label><input type="checkbox" id="approvals-product"><span>Get product owner sign-off on scope</span></label></li>
+          <li><label><input type="checkbox" id="approvals-brand"><span>Approve messaging with marketing and brand</span></label></li>
+          <li><label><input type="checkbox" id="approvals-reviews"><span>Complete required legal and security reviews</span></label></li>
+          <li><label><input type="checkbox" id="approvals-go"><span>Record the final go / no-go decision</span></label></li>
+        </ul>
+      </section>
+
+      <section class="checklist" aria-labelledby="launch-heading">
+        <div class="section-heading">
+          <h2 id="launch-heading"><span class="step">04</span> Launch day</h2>
+          <span class="section-count" aria-label="Launch day progress">0 / 4</span>
+        </div>
+        <p class="section-description">Ship, watch, and keep everyone in the loop.</p>
+        <ul>
+          <li><label><input type="checkbox" id="launch-check"><span>Run final checks and confirm the rollback plan</span></label></li>
+          <li><label><input type="checkbox" id="launch-publish"><span>Publish the release and launch announcement</span></label></li>
+          <li><label><input type="checkbox" id="launch-monitor"><span>Monitor metrics and incoming support issues</span></label></li>
+          <li><label><input type="checkbox" id="launch-update"><span>Share a team update and schedule a retrospective</span></label></li>
+        </ul>
+      </section>
+    </div>
+    <footer>Small steps. Shared goals. A confident launch.</footer>
+    <noscript><p class="error">Enable JavaScript to track completion and save progress.</p></noscript>
+  </main>
+</body>
+</html>
