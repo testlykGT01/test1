@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">FROM PLAN TO GO-LIVE</p>
+      <h1>Team launch checklist</h1>
+      <p class="intro">One clear checklist to keep your team ready for launch.</p>
+    </header>
+
+    <section class="summary" aria-label="Overall progress">
+      <div class="summary-heading">
+        <h2>Launch readiness</h2>
+        <p id="progressText" role="status">0 of 12 tasks complete</p>
+      </div>
+      <progress id="progress" max="12" value="0" aria-label="Tasks completed"></progress>
+      <p class="save-note" id="saveStatus" role="status">Progress saves in this browser on this device, not to GitHub or teammates.</p>
+    </section>
+
+    <div class="sections">
+      <section class="checklist" aria-labelledby="planningHeading">
+        <h2 id="planningHeading"><span class="step">01</span> Planning</h2>
+        <p class="description">Align the team on the goal and the schedule.</p>
+        <label><input type="checkbox" id="planning-goals"> <span>Define launch goals and success metrics</span></label>
+        <label><input type="checkbox" id="planning-owners"> <span>Assign owners and confirm the timeline</span></label>
+        <label><input type="checkbox" id="planning-risks"> <span>Review risks and prepare a fallback plan</span></label>
+      </section>
+
+      <section class="checklist" aria-labelledby="contentHeading">
+        <h2 id="contentHeading"><span class="step">02</span> Content</h2>
+        <p class="description">Get the message and every asset ready.</p>
+        <label><input type="checkbox" id="content-copy"> <span>Finalize the announcement and launch copy</span></label>
+        <label><input type="checkbox" id="content-assets"> <span>Prepare images, demos, and supporting assets</span></label>
+        <label><input type="checkbox" id="content-links"> <span>Check links, accessibility, and page previews</span></label>
+      </section>
+
+      <section class="checklist" aria-labelledby="approvalsHeading">
+        <h2 id="approvalsHeading"><span class="step">03</span> Approvals</h2>
+        <p class="description">Secure sign-off before the team goes live.</p>
+        <label><input type="checkbox" id="approvals-stakeholders"> <span>Get stakeholder approval on scope and messaging</span></label>
+        <label><input type="checkbox" id="approvals-reviews"> <span>Complete required legal and brand reviews</span></label>
+        <label><input type="checkbox" id="approvals-go"> <span>Confirm the final go / no-go decision</span></label>
+      </section>
+
+      <section class="checklist" aria-labelledby="launchHeading">
+        <h2 id="launchHeading"><span class="step">04</span> Launch day</h2>
+        <p class="description">Publish, verify, and keep an eye on results.</p>
+        <label><input type="checkbox" id="launch-publish"> <span>Publish the launch page and announcements</span></label>
+        <label><input type="checkbox" id="launch-check"> <span>Verify the live experience and notify the team</span></label>
+        <label><input type="checkbox" id="launch-monitor"> <span>Monitor metrics and capture follow-up actions</span></label>
+      </section>
+    </div>
+    <footer>Small steps. Shared direction. A smoother launch.</footer>
+  </main>
+</body>
+</html>
