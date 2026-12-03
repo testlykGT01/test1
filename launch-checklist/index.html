@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7fb; color: #1f2937; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.5; }
+    main { max-width: 960px; margin: 40px auto; padding: 24px; }
+    h1 { margin: 0; font-size: 2rem; }
+    .subtitle { color: #64748b; margin-top: 8px; }
+    .progress, section { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
+    .progress { margin: 24px 0; }
+    .progress p { margin: 0 0 8px; font-weight: 600; }
+    progress { width: 100%; accent-color: #2563eb; }
+    .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li + li { border-top: 1px solid #e2e8f0; }
+    label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; cursor: pointer; }
+    input { margin-top: 5px; flex-shrink: 0; accent-color: #2563eb; width: 18px; height: 18px; }
+    input:checked + span { text-decoration: line-through; color: #64748b; }
+    input:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+    #storageMessage { color: #9a3412; }
+    footer { margin-top: 24px; color: #64748b; font-size: 0.9rem; }
+    @media (max-width: 480px) { main { margin: 16px auto; padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Team Launch Checklist</h1>
+      <p class="subtitle">From the first plan to the final go-live. Check off each step as your team completes it.</p>
+    </header>
+    <div class="progress">
+      <p id="progressText" role="status" aria-live="polite">0 of 12 tasks complete</p>
+      <progress id="progressBar" max="12" value="0" aria-label="Launch checklist completion"></progress>
+    </div>
+    <p id="storageMessage" role="alert" hidden></p>
+    <div class="sections">
+      <section aria-labelledby="planning">
+        <h2 id="planning">Planning</h2>
+        <ul>
+          <li><label><input type="checkbox" id="plan-goals"><span>Agree on launch goals and success metrics</span></label></li>
+          <li><label><input type="checkbox" id="plan-owners"><span>Assign task owners and deadlines</span></label></li>
+          <li><label><input type="checkbox" id="plan-date"><span>Confirm the launch date and team schedule</span></label></li>
+        </ul>
+      </section>
+      <section aria-labelledby="content">
+        <h2 id="content">Content</h2>
+        <ul>
+          <li><label><input type="checkbox" id="content-copy"><span>Finalize launch messaging and landing page copy</span></label></li>
+          <li><label><input type="checkbox" id="content-assets"><span>Prepare images, email, and social assets</span></label></li>
+          <li><label><input type="checkbox" id="content-links"><span>Proofread content and test all links</span></label></li>
+        </ul>
+      </section>
+      <section aria-labelledby="approvals">
+        <h2 id="approvals">Approvals</h2>
+        <ul>
+          <li><label><input type="checkbox" id="approval-product"><span>Get product and stakeholder sign-off</span></label></li>
+          <li><label><input type="checkbox" id="approval-brand"><span>Complete brand and legal review</span></label></li>
+          <li><label><input type="checkbox" id="approval-ready"><span>Confirm support readiness and the go/no-go decision</span></label></li>
+        </ul>
+      </section>
+      <section aria-labelledby="launch-day">
+        <h2 id="launch-day">Launch Day</h2>
+        <ul>
+          <li><label><input type="checkbox" id="launch-publish"><span>Publish the page and send launch communications</span></label></li>
+          <li><label><input type="checkbox" id="launch-verify"><span>Verify the live experience and analytics</span></label></li>
+          <li><label><input type="checkbox" id="launch-monitor"><span>Monitor feedback and share a team status update</span></label></li>
+        </ul>
+      </section>
+    </div>
+    <footer>Progress is saved in this browser only, when browser storage is available. It is not shared with teammates.</footer>
+  </main>
+  <script>
+    const storageKey = "team-launch-checklist-v1";
+    const tasks = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+    const progressText = document.querySelector("#progressText");
+    const progressBar = document.querySelector("#progressBar");
+    const storageMessage = document.querySelector("#storageMessage");
+
+    function reportStorageError(message, error) {
+      console.error(message, error);
+      storageMessage.textContent = message;
+      storageMessage.hidden = false;
+    }
+
+    function updateProgress() {
+      const completed = tasks.filter((task) => task.checked).length;
+      progressBar.max = tasks.length;
+      progressBar.value = completed;
+      progressText.textContent = `${completed} of ${tasks.length} tasks complete${completed === tasks.length ? " - ready to launch!" : ""}`;
+    }
+
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved !== null) {
+        const completedIds = JSON.parse(saved);
+        if (!Array.isArray(completedIds) || completedIds.some((id) =>
+          typeof id !== "string" || !tasks.some((task) => task.id === id)
+        )) {
+          throw new Error("Invalid saved checklist data");
+        }
+        tasks.forEach((task) => { task.checked = completedIds.includes(task.id); });
+      }
+    } catch (error) {
+      reportStorageError("Saved progress could not be loaded. You can still use the checklist; check browser storage settings if this continues.", error);
+    }
+
+    tasks.forEach((task) => task.addEventListener("change", () => {
+      updateProgress();
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(tasks.filter((item) => item.checked).map((item) => item.id)));
+        storageMessage.hidden = true;
+      } catch (error) {
+        reportStorageError("Progress could not be saved. Your selections will work here but may be lost when you close or reload this page.", error);
+      }
+    }));
+    updateProgress();
+  </script>
+</body>
+</html>
