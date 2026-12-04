@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f5; color: #183c35; font-family: "Segoe UI", Arial, sans-serif; }
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 24px; }
+    .eyebrow { color: #56776e; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { margin: 12px 0; font-size: clamp(30px, 5vw, 46px); letter-spacing: -1px; }
+    .intro { color: #56776e; line-height: 1.6; }
+    .overview { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 24px; margin: 28px 0; background: #183c35; color: white; border-radius: 16px; }
+    .progress { flex: 1; min-width: 180px; }
+    #progressText { margin: 0 0 10px; font-weight: 600; }
+    progress { width: 100%; height: 10px; accent-color: #93d8bb; }
+    .overview small { display: block; margin-top: 10px; color: #c0d5ce; }
+    button { padding: 10px 16px; border: 1px solid #a4bfb5; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    button:hover { background: #2a5147; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #d6ab57; outline-offset: 4px; }
+    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    section { background: white; border: 1px solid #dce6e1; border-radius: 16px; padding: 24px; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    h2 { font-size: 20px; margin: 0; }
+    .count { font-size: 13px; color: #56776e; white-space: nowrap; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li + li { border-top: 1px solid #edf1ee; }
+    label { display: flex; align-items: flex-start; gap: 12px; padding: 15px 0; cursor: pointer; line-height: 1.5; }
+    input { margin: 4px 0 0; width: 18px; height: 18px; accent-color: #26765c; flex-shrink: 0; cursor: pointer; }
+    input:checked + span { text-decoration: line-through; color: #6b8178; }
+    .notice { padding: 14px 18px; border: 1px solid #d6ab57; border-radius: 8px; background: #fff5dd; color: #694c18; line-height: 1.5; }
+    footer { margin-top: 28px; color: #56776e; font-size: 13px; line-height: 1.6; }
+    @media (max-width: 640px) { main { padding: 28px 16px; } .sections { grid-template-columns: 1fr; } section { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Team workspace / Launch toolkit</div>
+      <h1>A smoother launch, together.</h1>
+      <p class="intro">One simple checklist to take your team from the first plan to launch day.<br>Check off each task as your team completes it.</p>
+    </header>
+    <div class="overview">
+      <div class="progress">
+        <p id="progressText" role="status" aria-live="polite">0 of 16 tasks complete</p>
+        <progress id="launchProgress" max="16" value="0" aria-label="Launch checklist completion"></progress>
+        <small id="saveStatus">Progress is saved in this browser, not shared with your team.</small>
+      </div>
+      <button id="resetButton" type="button">Reset checklist</button>
+    </div>
+    <p id="storageNotice" class="notice" role="alert" hidden></p>
+    <div id="sections" class="sections"></div>
+    <noscript><p class="notice">Enable JavaScript to view and use the launch checklist.</p></noscript>
+    <footer>Coordinate with your team, then mark completed work here. No account, server, or internet connection required.</footer>
+  </main>
+  <script>
+    const checklistSections = [
+      { id: "planning", title: "Planning", tasks: [
+        ["goals", "Agree on launch goals and success metrics"],
+        ["audience", "Define the target audience and key message"],
+        ["owners", "Assign task owners and due dates"],
+        ["timeline", "Confirm the launch timeline and dependencies"]
+      ] },
+      { id: "content", title: "Content", tasks: [
+        ["copy", "Finalize launch copy and product messaging"],
+        ["assets", "Prepare images, demos, and supporting assets"],
+        ["channels", "Prepare website, email, and social content"],
+        ["links", "Proofread content and test every link"]
+      ] },
+      { id: "approvals", title: "Approvals", tasks: [
+        ["stakeholders", "Collect stakeholder feedback"],
+        ["legal", "Complete legal and brand review"],
+        ["signoff", "Get final approval from the launch lead"],
+        ["go", "Confirm the go / no-go decision with the team"]
+      ] },
+      { id: "launch-day", title: "Launch day", tasks: [
+        ["publish", "Publish the approved content"],
+        ["announce", "Send announcements across launch channels"],
+        ["monitor", "Monitor performance and customer feedback"],
+        ["followup", "Share launch results and schedule a retrospective"]
+      ] }
+    ];
+    const storageKey = "team-launch-checklist-v1";
+    const sectionsElement = document.querySelector("#sections");
+    const noticeElement = document.querySelector("#storageNotice");
+    const saveStatusElement = document.querySelector("#saveStatus");
+
+    for (const section of checklistSections) {
+      sectionsElement.insertAdjacentHTML("beforeend", `
+        <section aria-labelledby="${section.id}-heading">
+          <div class="section-header">
+            <h2 id="${section.id}-heading">${section.title}</h2>
+            <span class="count" id="${section.id}-count">0 / ${section.tasks.length}</span>
+          </div>
+          <ul>${section.tasks.map(([id, title]) => `
+            <li><label><input type="checkbox" id="${section.id}-${id}"><span>${title}</span></label></li>
+          `).join("")}</ul>
+        </section>
+      `);
+    }
+
+    const taskInputs = Array.from(sectionsElement.querySelectorAll("input"));
+
+    function reportStorageError(message, error) {
+      console.error(message, error);
+      noticeElement.textContent = message;
+      noticeElement.hidden = false;
+      saveStatusElement.textContent = "Progress may not be saved. See the notice below.";
+    }
+
+    function updateProgress() {
+      const completed = taskInputs.filter((input) => input.checked).length;
+      document.querySelector("#launchProgress").value = completed;
+      document.querySelector("#progressText").textContent = completed === taskInputs.length
+        ? `All ${completed} tasks complete. Ready to launch!`
+        : `${completed} of ${taskInputs.length} tasks complete`;
+      for (const section of checklistSections) {
+        const count = section.tasks.filter(([id]) => document.getElementById(`${section.id}-${id}`).checked).length;
+        document.getElementById(`${section.id}-count`).textContent = `${count} / ${section.tasks.length}`;
+      }
+    }
+
+    function saveProgress() {
+      updateProgress();
+      const saved = Object.fromEntries(taskInputs.map((input) => [input.id, input.checked]));
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+        noticeElement.hidden = true;
+        saveStatusElement.textContent = "Progress is saved in this browser, not shared with your team.";
+      } catch (error) {
+        reportStorageError("Your browser could not save progress. You can still use the checklist, but changes may be lost when you close or reload it.", error);
+      }
+    }
+
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw !== null) {
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== "object" || Array.isArray(saved) ||
+            Object.values(saved).some((value) => typeof value !== "boolean")) {
+          throw new Error("Invalid saved checklist data");
+        }
+        for (const input of taskInputs) {
+          input.checked = saved[input.id] === true;
+        }
+      }
+    } catch (error) {
+      reportStorageError("Saved progress could not be loaded. The checklist is starting unchecked; checking a task will attempt to save fresh progress.", error);
+    }
+
+    sectionsElement.addEventListener("change", saveProgress);
+    document.querySelector("#resetButton").addEventListener("click", () => {
+      if (!confirm("Reset all checklist tasks? This clears your progress in this browser.")) return;
+      for (const input of taskInputs) input.checked = false;
+      saveProgress();
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
