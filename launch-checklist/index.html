@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #192b24;
+      background: #f4f5ef;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1060px; margin: auto; padding: 32px 24px; }
+    .eyebrow {
+      margin: 0;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .masthead { color: #436050; margin-bottom: 18px; }
+    .masthead::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 9px;
+      background: #558359;
+      border-radius: 50%;
+    }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #16382c;
+      color: #f7faf3;
+      padding: clamp(24px, 5vw, 48px);
+    }
+    .hero .eyebrow { color: #c5ec9e; }
+    .orbit {
+      position: absolute;
+      inset: 0 0 0 auto;
+      height: 100%;
+      width: auto;
+      max-width: 65%;
+      opacity: .45;
+      z-index: -1;
+    }
+    h1 {
+      margin: 10px 0;
+      font-size: clamp(2.1rem, 6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .intro { margin: 0; color: #e0ebdf; }
+    .progress { max-width: 480px; margin-top: 30px; }
+    .progress-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+    .progress-heading label { font-weight: 700; }
+    #progress-text { color: #c5ec9e; }
+    progress {
+      display: block;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 999px;
+      background: #426253;
+      color: #c5ec9e;
+    }
+    progress::-webkit-progress-bar { border-radius: 999px; background: #426253; }
+    progress::-webkit-progress-value { border-radius: 999px; background: #c5ec9e; }
+    progress::-moz-progress-bar { border-radius: 999px; background: #c5ec9e; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .card { min-width: 0; padding: 20px; border: 1px solid #d9e2d8; border-radius: 18px; background: #fff; }
+    .card-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .step, .count { border-radius: 8px; background: #e8f0e5; color: #284d36; padding: 3px 8px; font-size: .8rem; }
+    .step { font-weight: 750; }
+    .count { margin-left: auto; font-variant-numeric: tabular-nums; }
+    h2 { font-size: 1.25rem; margin: 0; letter-spacing: -.025em; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li + li { border-top: 1px solid #e8ece6; }
+    li label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; cursor: pointer; }
+    input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #2d6546; }
+    input:focus-visible { outline: 2px solid #2d6546; outline-offset: 3px; }
+    input:checked + span { color: #4f6558; text-decoration: line-through; }
+    footer { margin-top: 18px; color: #4f6558; font-size: .875rem; }
+    #storage-status { color: #8c3220; }
+    #storage-status:empty { margin: 0; }
+    @media (max-width: 650px) {
+      main { padding: 20px 14px; }
+      .grid { grid-template-columns: 1fr; }
+      .orbit { opacity: .2; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow masthead">Launch workspace</p>
+    <header class="hero">
+      <svg class="orbit" viewBox="0 0 410 270" fill="none" aria-hidden="true">
+        <g stroke="#a0d9a4" stroke-width="1">
+          <ellipse cx="270" cy="134" rx="175" ry="56" transform="rotate(-37 270 134)"/>
+          <ellipse cx="270" cy="134" rx="175" ry="56" transform="rotate(-54 270 134)"/>
+          <ellipse cx="270" cy="134" rx="175" ry="56" transform="rotate(-71 270 134)"/>
+        </g>
+        <circle cx="334" cy="56" r="6" fill="#c5ec9e"/>
+        <circle cx="176" cy="211" r="4" fill="#c5ec9e"/>
+      </svg>
+      <p class="eyebrow">Mission control</p>
+      <h1>Team launch checklist</h1>
+      <p class="intro">From first plan to go-live, know what still needs doing.</p>
+      <div class="progress">
+        <div class="progress-heading">
+          <label for="launch-progress">Launch readiness</label>
+          <span id="progress-text" role="status"></span>
+        </div>
+        <progress id="launch-progress" value="0"></progress>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="planning">
+        <div class="card-heading"><span class="step" aria-hidden="true">01</span><h2 id="planning">Planning</h2><span class="count"></span></div>
+        <ul>
+          <li><label><input type="checkbox" id="goals"><span>Agree on launch goals and success metrics</span></label></li>
+          <li><label><input type="checkbox" id="owners"><span>Assign an owner to each workstream</span></label></li>
+          <li><label><input type="checkbox" id="timeline"><span>Confirm the launch date and timeline</span></label></li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="content">
+        <div class="card-heading"><span class="step" aria-hidden="true">02</span><h2 id="content">Content</h2><span class="count"></span></div>
+        <ul>
+          <li><label><input type="checkbox" id="announcement"><span>Draft the launch announcement</span></label></li>
+          <li><label><input type="checkbox" id="assets"><span>Prepare visuals, links, and release notes</span></label></li>
+          <li><label><input type="checkbox" id="support"><span>Update the help docs and FAQs</span></label></li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="approvals">
+        <div class="card-heading"><span class="step" aria-hidden="true">03</span><h2 id="approvals">Approvals</h2><span class="count"></span></div>
+        <ul>
+          <li><label><input type="checkbox" id="review"><span>Get sign-off on launch messaging</span></label></li>
+          <li><label><input type="checkbox" id="qa"><span>Confirm QA has signed off</span></label></li>
+          <li><label><input type="checkbox" id="go-no-go"><span>Record the final go/no-go decision</span></label></li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="launch-day">
+        <div class="card-heading"><span class="step" aria-hidden="true">04</span><h2 id="launch-day">Launch day</h2><span class="count"></span></div>
+        <ul>
+          <li><label><input type="checkbox" id="publish"><span>Publish the release and announcement</span></label></li>
+          <li><label><input type="checkbox" id="verify"><span>Verify the live release and key links</span></label></li>
+          <li><label><input type="checkbox" id="monitor"><span>Monitor feedback and share a status update</span></label></li>
+        </ul>
+      </section>
+    </div>
+    <footer>
+      Progress is saved in this browser only. It is not shared with teammates.
+      <p id="storage-status" role="status"></p>
+    </footer>
+  </main>
+  <script>
+    const storageKey = 'team-launch-checklist:v1';
+    const cards = [...document.querySelectorAll('.card')].map(card => ({
+      tasks: [...card.querySelectorAll('input')],
+      count: card.querySelector('.count'),
+    }));
+    const tasks = cards.flatMap(card => card.tasks);
+    const progress = document.querySelector('#launch-progress');
+    const progressText = document.querySelector('#progress-text');
+    const storageStatus = document.querySelector('#storage-status');
+
+    function updateProgress() {
+      let completed = 0;
+      for (const { tasks: sectionTasks, count } of cards) {
+        const done = sectionTasks.filter(task => task.checked).length;
+        count.textContent = `${done} of ${sectionTasks.length} done`;
+        completed += done;
+      }
+      progress.max = tasks.length;
+      progress.value = completed;
+      progressText.textContent = `${completed} of ${tasks.length} complete`;
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved !== null && !Array.isArray(saved)) {
+        throw new Error('Expected a list of completed task IDs.');
+      }
+      for (const task of tasks) task.checked = saved?.includes(task.id) ?? false;
+    } catch (error) {
+      console.warn('Could not load checklist progress:', error);
+      storageStatus.textContent = 'Previous progress could not be loaded.';
+    }
+    for (const task of tasks) {
+      task.addEventListener('change', () => {
+        updateProgress();
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(tasks.filter(task => task.checked).map(task => task.id)));
+          storageStatus.textContent = '';
+        } catch (error) {
+          console.warn('Could not save checklist progress:', error);
+          storageStatus.textContent = 'Progress could not be saved and may be lost when you close or reload this page.';
+        }
+      });
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
