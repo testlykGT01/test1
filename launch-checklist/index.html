@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Launch Checklist</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #172b2a;
+      background: #f2f6f4;
+      accent-color: #146452;
+    }
+
+    body { margin: 0; }
+    main { max-width: 56rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    header { margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; }
+    header p { color: #465a56; }
+    .progress { margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: #deeee7; border-radius: 0.75rem; }
+    .progress label { font-weight: 650; }
+    progress { display: block; width: 100%; margin-top: 0.5rem; }
+    .sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    section { padding: 1rem 1.25rem; background: white; border: 1px solid #cedbd6; border-radius: 0.75rem; }
+    h2 { margin: 0 0 0.25rem; font-size: 1.25rem; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li + li { border-top: 1px solid #e3ebe7; }
+    li label { display: flex; align-items: baseline; gap: 0.65rem; padding: 0.65rem 0; cursor: pointer; }
+    input { flex: none; margin: 0; }
+    input:focus-visible { outline: 2px solid #146452; outline-offset: 3px; }
+    #storage-notice { color: #873b19; }
+
+    @media (max-width: 38rem) {
+      main { padding-top: 2rem; }
+      .sections { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Team Launch Checklist</h1>
+      <p>Check off tasks as your team gets ready to ship. Progress is saved in this browser only.</p>
+    </header>
+
+    <div class="progress">
+      <label for="launch-progress">Launch progress</label>
+      <span id="progress-summary" role="status"></span>
+      <progress id="launch-progress" aria-describedby="progress-summary" value="0"></progress>
+      <p id="storage-notice" role="status" hidden></p>
+      <noscript><p>Enable JavaScript to track and save progress.</p></noscript>
+    </div>
+
+    <div class="sections">
+      <section aria-labelledby="planning">
+        <h2 id="planning">Planning</h2>
+        <ul>
+          <li><label><input type="checkbox" id="scope"> Agree on launch scope and success criteria</label></li>
+          <li><label><input type="checkbox" id="owners"> Assign owners and confirm the launch date</label></li>
+          <li><label><input type="checkbox" id="rollback"> Document risks and the rollback plan</label></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="content">
+        <h2 id="content">Content</h2>
+        <ul>
+          <li><label><input type="checkbox" id="announcement"> Draft the launch announcement</label></li>
+          <li><label><input type="checkbox" id="docs"> Update help docs and FAQs</label></li>
+          <li><label><input type="checkbox" id="assets"> Proofread copy and verify links and visuals</label></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="approvals">
+        <h2 id="approvals">Approvals</h2>
+        <ul>
+          <li><label><input type="checkbox" id="qa"> Confirm QA sign-off and close blockers</label></li>
+          <li><label><input type="checkbox" id="review"> Complete required brand, privacy, or legal reviews</label></li>
+          <li><label><input type="checkbox" id="go"> Get the launch lead's go/no-go decision</label></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="launch-day">
+        <h2 id="launch-day">Launch day</h2>
+        <ul>
+          <li><label><input type="checkbox" id="publish"> Publish the release and send announcements</label></li>
+          <li><label><input type="checkbox" id="smoke"> Check the live experience and monitor issues</label></li>
+          <li><label><input type="checkbox" id="recap"> Share the launch recap and follow-up owners</label></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const storageKey = "team-launch-checklist:v1";
+    const tasks = Array.from(document.querySelectorAll(".sections input[type=checkbox]"));
+    const progress = document.querySelector("#launch-progress");
+    const summary = document.querySelector("#progress-summary");
+    const storageNotice = document.querySelector("#storage-notice");
+
+    function showStorageNotice(message, error) {
+      console.warn(message, error);
+      storageNotice.textContent = message;
+      storageNotice.hidden = false;
+    }
+
+    function restoreProgress() {
+      let completed;
+      try {
+        completed = JSON.parse(localStorage.getItem(storageKey));
+      } catch (error) {
+        showStorageNotice("Could not load saved progress. You can still use the checklist.", error);
+        return;
+      }
+
+      if (completed === null) return;
+      if (!Array.isArray(completed) || !completed.every((id) => typeof id === "string")) {
+        showStorageNotice("Saved progress has an unexpected format and could not be restored.");
+        return;
+      }
+      tasks.forEach((task) => { task.checked = completed.includes(task.id); });
+    }
+
+    function updateProgress(completed) {
+      progress.value = completed.length;
+      summary.textContent = `${completed.length} of ${tasks.length} tasks complete`;
+    }
+
+    function completedTasks() {
+      return tasks.filter((task) => task.checked).map((task) => task.id);
+    }
+
+    function saveProgress() {
+      const completed = completedTasks();
+      updateProgress(completed);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(completed));
+      } catch (error) {
+        showStorageNotice("Progress could not be saved in this browser.", error);
+        return;
+      }
+      storageNotice.hidden = true;
+    }
+
+    progress.max = tasks.length;
+    restoreProgress();
+    updateProgress(completedTasks());
+    tasks.forEach((task) => task.addEventListener("change", saveProgress));
+  </script>
+</body>
+</html>
